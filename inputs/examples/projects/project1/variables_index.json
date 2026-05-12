@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "id": "var_current_temp",
+      "name": "Current Temperature",
+      "file": "variables/current_temp.json",
+      "type": "number"
+    }
+  ]
+}

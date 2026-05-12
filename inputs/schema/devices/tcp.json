@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TCP设备",
+  "description": "TCP 协议设备配置",
+  "type": "object",
+  "required": ["id", "name", "protocol", "connection"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "设备唯一标识符",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "设备名称"
+    },
+    "protocol": {
+      "type": "string",
+      "const": "tcp"
+    },
+    "description": {
+      "type": "string",
+      "description": "设备描述"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "是否启用",
+      "default": true
+    },
+    "online": {
+      "type": "boolean",
+      "description": "在线状态",
+      "default": false
+    },
+    "groupName": {
+      "type": "string",
+      "description": "设备分组名称"
+    },
+    "createTime": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "updateTime": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "lastHeartbeat": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "connection": {
+      "$ref": "#/definitions/TcpConnection"
+    },
+    "variables": {
+      "type": "array",
+      "description": "设备变量列表",
+      "items": {
+        "$ref": "#/definitions/TcpVariable"
+      }
+    }
+  },
+  "definitions": {
+    "TcpConnection": {
+      "type": "object",
+      "description": "TCP 连接参数",
+      "required": ["ip", "port"],
+      "properties": {
+        "ip": {
+          "type": "string",
+          "description": "IP地址",
+          "default": "127.0.0.1",
+          "format": "ipv4"
+        },
+        "port": {
+          "type": "integer",
+          "description": "端口号",
+          "default": 502,
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "超时时间（毫秒）",
+          "default": 5000,
+          "minimum": 100
+        },
+        "encoding": {
+          "type": "string",
+          "description": "字符编码",
+          "default": "UTF-8"
+        },
+        "byteOrder": {
+          "type": "string",
+          "description": "字节顺序",
+          "enum": ["BIG_ENDIAN", "LITTLE_ENDIAN"],
+          "default": "BIG_ENDIAN"
+        }
+      }
+    },
+    "TcpVariable": {
+      "type": "object",
+      "description": "TCP 变量定义",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "变量名称"
+        },
+        "address": {
+          "type": "string",
+          "description": "变量地址"
+        },
+        "dataType": {
+          "type": "string",
+          "description": "数据类型"
+        },
+        "description": {
+          "type": "string",
+          "description": "变量描述"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "tcp_device_001",
+      "name": "TCP设备",
+      "protocol": "tcp",
+      "enabled": true,
+      "online": false,
+      "connection": {
+        "ip": "192.168.1.101",
+        "port": 8080,
+        "timeoutMs": 5000,
+        "encoding": "UTF-8",
+        "byteOrder": "BIG_ENDIAN"
+      },
+      "variables": []
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "调用子流程节点",
+  "description": "同步调用并执行子流程，在当前线程中等待子流程完成，支持传入输入参数并获取子流程的输出结果",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "call_flow",
+      "description": "节点类型：固定为 call_flow"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "同步调用子流程，等待子流程完成并获取结果"
+    },
+    "config": {
+      "type": "object",
+      "required": ["targetFlowId"],
+      "description": "节点配置",
+      "properties": {
+        "targetFlowId": {
+          "type": "string",
+          "description": "目标流程ID（必填）",
+          "example": "0235544bde2144e1898806cff23f18cf"
+        },
+        "targetFlowName": {
+          "type": "string",
+          "description": "目标流程名称（用于日志显示）",
+          "example": "数据处理流程"
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "超时时间，单位秒",
+          "minimum": 1,
+          "maximum": 300,
+          "default": 30,
+          "example": 30
+        },
+        "waitForCompletion": {
+          "type": "boolean",
+          "description": "是否等待完成（同步调用永远为true，此配置无效）",
+          "default": true,
+          "readOnly": true
+        },
+        "retryCount": {
+          "type": "integer",
+          "description": "重试次数，当子流程执行失败时重试",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 0,
+          "example": 3
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "重试间隔，单位秒",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 5,
+          "example": 5
+        },
+        "enableErrorNotification": {
+          "type": "boolean",
+          "description": "是否启用错误通知，当子流程执行失败时发送通知",
+          "default": false,
+          "example": true
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "nodeId": "call_flow",
+      "name": "调用数据处理子流程",
+      "config": {
+        "targetFlowId": "0235544bde2144e1898806cff23f18cf",
+        "targetFlowName": "数据处理流程",
+        "timeout": 60,
+        "waitForCompletion": true,
+        "retryCount": 2,
+        "retryInterval": 5,
+        "enableErrorNotification": true
+      }
+    }
+  ]
+}

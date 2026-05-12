@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Modbus TCP读取节点",
+  "description": "通过 Modbus TCP 协议从设备读取数据",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "modbus_tcp_read",
+      "description": "节点类型：固定为 modbus_tcp_read"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "通过 Modbus TCP 协议从设备读取数据"
+    },
+    "config": {
+      "type": "object",
+      "required": ["deviceId", "variableName"],
+      "description": "节点配置",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "设备ID",
+          "examples": ["plc_main"]
+        },
+        "variableName": {
+          "type": "string",
+          "description": "变量名称，对应设备中定义的变量名",
+          "example": "temperature"
+        },
+        "functionCode": {
+          "type": "integer",
+          "description": "Modbus功能码",
+          "enum": [1, 2, 3],
+          "default": 3,
+          "example": 3
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "description": "输出变量定义",
+      "properties": {
+        "变量名": {
+          "type": "number" ,
+          "description": "type是变量的数据类型"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "nodeId": "modbus_tcp_read",
+      "name": "读取温度",
+      "config": {
+        "deviceId": "plc_main",
+        "variableName": "temperature",
+        "functionCode": 3
+      },
+      "outputs": {
+        "out1": {
+          "description": "",
+          "type": "float"
+        }
+      }
+    }
+  ]
+}

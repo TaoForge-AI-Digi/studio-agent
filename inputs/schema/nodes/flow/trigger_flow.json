@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "触发异步流程节点",
+  "description": "异步触发子流程执行，立即返回不等待子流程完成，子流程在独立线程中执行，适合不需要等待结果的场景",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "trigger_flow",
+      "description": "节点类型：固定为 trigger_flow"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "异步触发子流程，不等待完成，立即返回"
+    },
+    "config": {
+      "type": "object",
+      "required": ["targetFlowId"],
+      "description": "节点配置",
+      "properties": {
+        "targetFlowId": {
+          "type": "string",
+          "description": "目标流程ID（必填）",
+          "example": "0235544bde2144e1898806cff23f18cf"
+        },
+        "targetFlowName": {
+          "type": "string",
+          "description": "目标流程名称（用于日志显示）",
+          "example": "通知发送流程"
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "超时时间，单位秒（异步触发此参数主要用于重试逻辑）",
+          "minimum": 1,
+          "maximum": 300,
+          "default": 30,
+          "example": 30
+        },
+        "waitForCompletion": {
+          "type": "boolean",
+          "description": "是否等待完成（异步触发永远为false，此配置无效）",
+          "default": false,
+          "readOnly": true
+        },
+        "retryCount": {
+          "type": "integer",
+          "description": "重试次数，当触发失败时重试",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 0,
+          "example": 3
+        },
+        "retryInterval": {
+          "type": "integer",
+          "description": "重试间隔，单位秒",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 5,
+          "example": 5
+        },
+        "enableErrorNotification": {
+          "type": "boolean",
+          "description": "是否启用错误通知，当触发失败时发送通知",
+          "default": false,
+          "example": true
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "nodeId": "trigger_flow",
+      "name": "发送邮件通知",
+      "config": {
+        "targetFlowId": "notify_flow_001",
+        "targetFlowName": "邮件通知流程",
+        "timeout": 30,
+        "waitForCompletion": false,
+        "retryCount": 2,
+        "retryInterval": 5,
+        "enableErrorNotification": true
+
+      }
+    }
+  ]
+}

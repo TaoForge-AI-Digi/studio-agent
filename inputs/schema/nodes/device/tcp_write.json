@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TCP写入节点",
+  "description": "通过 TCP 协议向设备写入数据",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "tcp_write",
+      "description": "节点类型：固定为 tcp_write"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "通过 TCP 协议向设备写入数据"
+    },
+    "config": {
+      "type": "object",
+      "required": ["deviceId", "contentSource"],
+      "description": "节点配置",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "设备ID",
+          "examples": ["tcp_device_001"]
+        },
+        "contentSource": {
+          "type": "string",
+          "description": "写入值，支持多种值来源配置,数据来源，固定值，节点变量引用（格式为flowId:nodeSeq:varName）,全局变量引用（格式为global:全局变量Id）"
+
+        },
+        "contentType": {
+          "type": "string",
+          "description": "内容类型",
+          "enum": ["string", "hex"],
+          "default": "string"
+        },
+        "appendTerminator": {
+          "type": "boolean",
+          "description": "是否追加终止符",
+          "default": false
+        },
+        "terminator": {
+          "type": "string",
+          "description": "终止符",
+          "default": "\\n"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "config": {
+        "contentSource": 111,
+        "appendTerminator": false,
+        "terminator": "\n",
+        "contentType": "string"
+      },
+      "connection": {},
+      "connectionCount": 0,
+      "description": "",
+      "name": "TCP写入_18",
+      "nodeId": "tcp_write",
+      "outputs": {},
+      "seq": 18,
+      "x": 229.67974720684788,
+      "y": 359.0730590857606
+    }
+  ]
+}

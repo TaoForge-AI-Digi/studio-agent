@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "全局变量索引",
+  "description": "项目下所有全局变量的索引文件",
+  "type": "object",
+  "required": ["values"],
+  "properties": {
+    "values": {
+      "type": "array",
+      "description": "全局变量列表",
+      "items": {
+        "$ref": "#/definitions/VariableIndex"
+      }
+    }
+  },
+  "definitions": {
+    "VariableIndex": {
+      "type": "object",
+      "description": "全局变量索引项",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "变量名称"
+        },
+        "description": {
+          "type": "string",
+          "description": "变量描述"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "id": "dev_temp_sensor",
+      "name": "Temperature Sensor",
+      "file": "devices/temp_sensor.json",
+      "type": "modbus_tcp"
+    }
+  ]
+}

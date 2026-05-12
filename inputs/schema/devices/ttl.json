@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TTL设备",
+  "description": "TTL 串口协议设备配置",
+  "type": "object",
+  "required": ["id", "name", "protocol", "connection"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "设备唯一标识符",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "设备名称"
+    },
+    "protocol": {
+      "type": "string",
+      "const": "ttl"
+    },
+    "description": {
+      "type": "string",
+      "description": "设备描述"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "是否启用",
+      "default": true
+    },
+    "online": {
+      "type": "boolean",
+      "description": "在线状态",
+      "default": false
+    },
+    "groupName": {
+      "type": "string",
+      "description": "设备分组名称"
+    },
+    "createTime": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "updateTime": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "lastHeartbeat": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "connection": {
+      "$ref": "#/definitions/TtlConnection"
+    },
+    "variables": {
+      "type": "array",
+      "description": "设备变量列表",
+      "items": {
+        "$ref": "#/definitions/TtlVariable"
+      }
+    }
+  },
+  "definitions": {
+    "TtlConnection": {
+      "type": "object",
+      "description": "TTL 串口连接参数",
+      "required": ["portName"],
+      "properties": {
+        "portName": {
+          "type": "string",
+          "description": "串口名称",
+          "examples": ["COM1", "COM2", "/dev/ttyUSB0"]
+        },
+        "baudRate": {
+          "type": "integer",
+          "description": "波特率",
+          "default": 9600,
+          "examples": [9600, 19200, 38400, 115200]
+        },
+        "dataBits": {
+          "type": "integer",
+          "description": "数据位",
+          "enum": [5, 6, 7, 8],
+          "default": 8
+        },
+        "stopBits": {
+          "type": "integer",
+          "description": "停止位",
+          "enum": [1, 2],
+          "default": 1
+        },
+        "parity": {
+          "type": "string",
+          "description": "校验位",
+          "enum": ["none", "odd", "even", "mark", "space"],
+          "default": "none"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "超时时间（毫秒）",
+          "default": 1000
+        }
+      }
+    },
+    "TtlVariable": {
+      "type": "object",
+      "description": "TTL 变量定义",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "变量名称"
+        },
+        "channel": {
+          "type": "string",
+          "description": "通道标识"
+        },
+        "dataType": {
+          "type": "string",
+          "description": "数据类型"
+        },
+        "description": {
+          "type": "string",
+          "description": "变量描述"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "ttl_device_001",
+      "name": "TTL设备",
+      "protocol": "ttl",
+      "enabled": true,
+      "online": false,
+      "connection": {
+        "portName": "COM3",
+        "baudRate": 9600,
+        "dataBits": 8,
+        "stopBits": 1,
+        "parity": "none",
+        "timeoutMs": 1000
+      },
+      "variables": []
+    }
+  ]
+}

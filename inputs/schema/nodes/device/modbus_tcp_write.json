@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Modbus TCP写入节点",
+  "description": "通过 Modbus TCP 协议向设备写入数据",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "modbus_tcp_write",
+      "description": "节点类型：固定为 modbus_tcp_write"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "通过 Modbus TCP 协议向设备写入数据"
+    },
+    "config": {
+      "type": "object",
+      "required": ["deviceId", "variableName", "writeValue"],
+      "description": "节点配置",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "设备ID",
+          "examples": ["plc_main"]
+        },
+        "variableName": {
+          "type": "string",
+          "description": "变量名称，对应设备中定义的变量名",
+          "examples": ["control_value"]
+        },
+        "writeValue": {
+          "type": "string",
+          "description": "写入值，支持多种值来源配置,数据来源，固定值，节点变量引用（格式为flowId:nodeSeq:varName）,全局变量引用（格式为global:全局变量Id）"
+
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "config": {
+        "variableName": "test",
+        "functionCode": 3,
+        "writeValue": "${global:cad025641a82431eab8cc978265d1426}",
+        "deviceId": "adba5084-c814-47c3-a596-9cf382bf2729"
+      },
+      "connection": {
+        "normal": 11
+      },
+      "connectionCount": 1,
+      "description": "",
+      "name": "Modbus TCP写入_8",
+      "nodeId": "modbus_tcp_write",
+      "outputs": {
+        "out1": {
+          "description": "",
+          "type": "float"
+        }
+      },
+      "seq": 8,
+      "x": 480.0,
+      "y": 135.0
+    }
+  ]
+}

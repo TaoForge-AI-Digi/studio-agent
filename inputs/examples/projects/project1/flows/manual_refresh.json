@@ -1,0 +1,42 @@
+{
+  "id": "flow_manual_refresh",
+  "name": "Manual Refresh",
+  "type": "trigger",
+  "triggerSource": "ui.button.click",
+  "nodes": [
+    {
+      "id": "m1",
+      "type": "buttonTrigger",
+      "config": {
+        "buttonComponentId": "btn_refresh"
+      }
+    },
+    {
+      "id": "m2",
+      "type": "readDevice",
+      "config": {
+        "deviceId": "dev_temp_sensor",
+        "point": "temperature"
+      }
+    },
+    {
+      "id": "m3",
+      "type": "setGlobalVar",
+      "config": {
+        "varKey": "currentTemp"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m2",
+      "branch": "default"
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "branch": "default"
+    }
+  ]
+}

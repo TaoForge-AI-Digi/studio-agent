@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "计算节点",
+  "description": "对变量进行加减乘除运算，支持精度控制",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "compute",
+      "description": "节点类型：固定为 compute"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "对变量进行加减乘除运算，支持精度控制"
+    },
+    "config": {
+      "type": "object",
+      "required": ["condition"],
+      "description": "节点配置",
+      "properties": {
+        "condition": {
+          "type": "string",
+          "description": "计算表达式，支持以下变量引用格式：\n• 节点输出: ${flowId:nodeSeq:varName}\n• 全局变量: ${global:globalId}",
+          "example": "${temp_fahrenheit} - 32) * 5 / 9"
+        },
+        "precision": {
+          "type": "integer",
+          "description": "精度控制",
+          "enum": ["-1", "0", "2", "4"],
+          "default": -1,
+          "example": -1,
+          "_comment": "-1:保持原精度, 0:四舍五入到整数, 2:保留2位小数, 4:保留4位小数"
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "description": "输出变量",
+      "properties": {
+        "变量名": {
+          "type": "number" ,
+          "description": "type是变量的数据类型"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "nodeId": "compute",
+      "name": "计算温度",
+      "config": {
+        "condition": "(${temp_fahrenheit} - 32) * 5 / 9",
+        "precision": "2"
+      },
+      "outputs": {
+        "result": {}
+      }
+    },
+    {
+      "nodeId": "compute",
+      "name": "带全局变量",
+      "config": {
+        "condition": "${temp_celsius} + ${global:offset_value}",
+        "precision": "-1"
+      },
+      "outputs": {
+        "out1": {
+          "description": "",
+          "type": "int"
+        }
+      }
+    }
+  ]
+}

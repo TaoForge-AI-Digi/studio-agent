@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Low-Code AI MVP</title>
+    <style>
+      :root {
+        --bg: #f6f2e8;
+        --panel: #fffaf2;
+        --ink: #22201c;
+        --line: #d7cdbb;
+        --accent: #0d6b5f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "PingFang SC", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, #fff7dd, transparent 30%),
+          linear-gradient(135deg, #f6f2e8, #eef4ef);
+      }
+      .layout {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 280px 1.3fr 1fr;
+        gap: 20px;
+      }
+      .panel {
+        background: rgba(255, 250, 242, 0.92);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 12px 40px rgba(60, 49, 27, 0.08);
+      }
+      h1, h2 {
+        margin: 0 0 12px;
+      }
+      .subtitle {
+        margin-bottom: 16px;
+        color: #5f584d;
+      }
+      .session-actions,
+      .rename-actions,
+      .actions,
+      .top-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .session-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 720px;
+        overflow: auto;
+      }
+      .session-item {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 14px;
+        padding: 12px;
+        cursor: pointer;
+      }
+      .session-item.active {
+        border-color: var(--accent);
+        background: #edf7f5;
+      }
+      .session-title {
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .session-meta {
+        color: #5f584d;
+        font-size: 12px;
+      }
+      .job-status {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        color: #5f584d;
+      }
+      .job-status.running {
+        border-color: #c79b2a;
+        background: #fff7df;
+        color: #7b5b0a;
+      }
+      .job-status.success {
+        border-color: #5d9c8f;
+        background: #edf7f5;
+        color: #155247;
+      }
+      .job-status.error {
+        border-color: #cf8e88;
+        background: #fbebea;
+        color: #7a241f;
+      }
+      .messages {
+        height: 520px;
+        overflow: auto;
+        padding: 8px;
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+      }
+      .message {
+        padding: 12px 14px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+      .user {
+        background: #e5f4f1;
+        margin-left: 48px;
+      }
+      .assistant {
+        background: #f5eee1;
+        margin-right: 48px;
+      }
+      .composer {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      textarea, input, button {
+        font: inherit;
+      }
+      textarea, input {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        padding: 12px;
+        background: #fff;
+      }
+      textarea {
+        min-height: 88px;
+        resize: vertical;
+      }
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        cursor: pointer;
+        background: var(--accent);
+        color: white;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .secondary {
+        background: #dfeeea;
+        color: #123c36;
+      }
+      .danger {
+        background: #f3dedd;
+        color: #6e1e1a;
+      }
+      .summary-card,
+      pre {
+        margin: 0 0 14px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        overflow: auto;
+      }
+      pre {
+        min-height: 180px;
+      }
+      .summary-ready {
+        margin-bottom: 10px;
+        color: #5f584d;
+      }
+      .summary-ready.ready {
+        color: #155247;
+      }
+      .summary-ready.pending {
+        color: #7b5b0a;
+      }
+      .summary-block {
+        margin-bottom: 12px;
+      }
+      .summary-title {
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .summary-list {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .summary-list li {
+        margin-bottom: 4px;
+      }
+      .meta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+        color: #5f584d;
+      }
+      @media (max-width: 1200px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 900px) {
+        .composer {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="panel">
+        <h2>对话列表</h2>
+        <div class="subtitle">可以新建、切换和删除会话。</div>
+        <div class="session-actions">
+          <button id="newSessionButton">新建对话</button>
+          <button class="danger" id="deleteSessionButton">删除当前</button>
+        </div>
+        <div class="rename-actions">
+          <input id="sessionTitleInput" placeholder="当前对话标题" />
+          <button class="secondary" id="renameSessionButton">重命名</button>
+        </div>
+        <div class="session-list" id="sessionList"></div>
+      </aside>
+
+      <section class="panel">
+        <h1>Low-Code AI MVP</h1>
+        <div class="subtitle">多轮对话收集需求，然后生成 Blueprint 和项目文件。</div>
+
+        <div class="top-actions">
+          <button class="secondary" id="openSettingsButton">打开 Provider 配置页</button>
+          <button class="secondary" id="testAiButton">测试 AI 连通</button>
+        </div>
+
+        <div class="meta">
+          <span id="providerInfo">正在读取配置...</span>
+          <span id="sessionInfo">Session：未建立</span>
+        </div>
+
+        <div class="job-status" id="jobStatus">空闲</div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="composer">
+          <textarea
+            id="messageInput"
+            placeholder="描述一下你想做的项目，例如：我需要一个包装线监控界面，有三个站台，每个站台称重后进行重量比对。"
+          ></textarea>
+          <button id="sendButton">发送</button>
+        </div>
+
+        <div class="actions">
+          <button class="secondary" id="blueprintButton">生成 Blueprint</button>
+          <button class="secondary" id="generateButton">生成项目</button>
+          <button class="secondary" id="downloadBlueprintButton">下载 Blueprint</button>
+          <button class="secondary" id="downloadProjectButton">下载项目</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>当前结果</h2>
+        <div class="subtitle">结构化摘要和原始 JSON 都会显示在这里。</div>
+
+        <div class="summary-card">
+          <h2>预蓝图摘要</h2>
+          <div id="summaryReady" class="summary-ready">当前还没有摘要。</div>
+          <div id="summaryPanel"></div>
+        </div>
+
+        <pre id="output"></pre>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

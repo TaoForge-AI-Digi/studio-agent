@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "流程索引",
+  "description": "项目下所有流程的索引文件",
+  "type": "object",
+  "required": ["flows"],
+  "properties": {
+    "flows": {
+      "type": "object",
+      "description": "流程索引映射，key为流程ID",
+      "additionalProperties": {
+        "$ref": "#/definitions/FlowMeta"
+      }
+    }
+  },
+  "definitions": {
+    "FlowMeta": {
+      "type": "object",
+      "description": "流程元信息摘要",
+      "required": ["id", "name", "enabled"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "流程唯一标识符"
+        },
+        "name": {
+          "type": "string",
+          "description": "流程名称"
+        },
+        "desc": {
+          "type": "string",
+          "description": "流程描述"
+        },
+        "loop": {
+          "type": "boolean",
+          "description": "是否循环执行",
+          "default": false
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "是否启用",
+          "default": true
+        },
+        "createTime": {
+          "type": "integer",
+          "description": "创建时间戳（毫秒）"
+        },
+        "updateTime": {
+          "type": "integer",
+          "description": "更新时间戳（毫秒）"
+        },
+        "version": {
+          "type": "string",
+          "description": "流程版本号"
+        }
+      }
+    }
+  }
+}

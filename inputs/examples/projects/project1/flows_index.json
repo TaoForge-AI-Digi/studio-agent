@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "flow_poll_temp",
+      "name": "Poll Temperature",
+      "file": "flows/poll_temp.json",
+      "type": "loop"
+    },
+    {
+      "id": "flow_manual_refresh",
+      "name": "Manual Refresh",
+      "file": "flows/manual_refresh.json",
+      "type": "trigger"
+    }
+  ]
+}

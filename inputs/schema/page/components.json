@@ -1,0 +1,3193 @@
+{
+  "description": "页面组件配置数组（按当前项目组件库自动生成）",
+  "description2": "组件公共字段描述:id,type,x,y,width,height,zIndex,visible,condition,bindType,bindVar,varFlowId,flowNodeSeq,flowNodeOutputName,actions(actionType/flowId/varName/varValue)",
+  "description3": "style 字段描述:backgroundColor,fontSize,fontWeight,color,textAlign；其余样式字段按组件类型保留",
+  "description4": "props 字段为组件参数，按组件类型不同而变化",
+  "generatedFrom": "src/ui-components/* (hidden=false)",
+  "generatedAt": "2026-05-09T03:16:55.831Z",
+  "componentCount": 76,
+  "components": [
+    {
+      "id": "cmp_button_1",
+      "type": "button",
+      "x": 80,
+      "y": 80,
+      "width": 100,
+      "height": 40,
+      "zIndex": 1,
+      "props": {
+        "text": "按钮",
+        "type": "primary",
+        "size": "default",
+        "plain": false,
+        "round": false,
+        "circle": false,
+        "disabled": false
+      },
+      "style": {
+        "backgroundColor": "#6368f2",
+        "color": "#ffffff",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "borderRadius": "4px",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_label_2",
+      "type": "label",
+      "x": 360,
+      "y": 80,
+      "width": 100,
+      "height": 30,
+      "zIndex": 2,
+      "props": {
+        "text": "标签文本",
+        "align": "left"
+      },
+      "style": {
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#333333",
+        "backgroundColor": "transparent",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_image_3",
+      "type": "image",
+      "x": 640,
+      "y": 80,
+      "width": 200,
+      "height": 150,
+      "zIndex": 3,
+      "props": {
+        "src": "",
+        "fit": "contain"
+      },
+      "style": {
+        "borderRadius": "0px",
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_divider_4",
+      "type": "divider",
+      "x": 920,
+      "y": 80,
+      "width": 200,
+      "height": 1,
+      "zIndex": 4,
+      "props": {
+        "direction": "horizontal",
+        "thickness": 1
+      },
+      "style": {
+        "backgroundColor": "#e0e0e0",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_link_5",
+      "type": "link",
+      "x": 1200,
+      "y": 80,
+      "width": 100,
+      "height": 30,
+      "zIndex": 5,
+      "props": {
+        "text": "链接文本",
+        "url": "https://",
+        "target": "_blank"
+      },
+      "style": {
+        "color": "#6368f2",
+        "fontSize": "14",
+        "backgroundColor": "transparent",
+        "fontWeight": "normal",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_icon_6",
+      "type": "icon",
+      "x": 1480,
+      "y": 80,
+      "width": 40,
+      "height": 40,
+      "zIndex": 6,
+      "props": {
+        "name": "Setting",
+        "size": 24
+      },
+      "style": {
+        "color": "#6368f2",
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_color_block_7",
+      "type": "color-block",
+      "x": 80,
+      "y": 250,
+      "width": 100,
+      "height": 100,
+      "zIndex": 7,
+      "props": {
+        "colorMode": "expression",
+        "defaultColor": "#6368f2",
+        "colorExpression": "if (value > 30) { return '#F56C6C' }\nreturn '#67C23A'"
+      },
+      "style": {
+        "backgroundColor": "#6368f2",
+        "borderRadius": "0px",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_input_8",
+      "type": "input",
+      "x": 360,
+      "y": 250,
+      "width": 200,
+      "height": 40,
+      "zIndex": 8,
+      "props": {
+        "type": "text",
+        "placeholder": "请输入",
+        "clearable": true,
+        "disabled": false,
+        "readonly": false
+      },
+      "style": {
+        "width": "100%",
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_rich_text_9",
+      "type": "rich-text",
+      "x": 640,
+      "y": 250,
+      "width": 600,
+      "height": 400,
+      "zIndex": 9,
+      "props": {
+        "placeholder": "请输入富文本内容...",
+        "mode": "default"
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_number_input_10",
+      "type": "number-input",
+      "x": 920,
+      "y": 250,
+      "width": 150,
+      "height": 40,
+      "zIndex": 10,
+      "props": {
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "precision": 0,
+        "placeholder": "0"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_switch_11",
+      "type": "switch",
+      "x": 1200,
+      "y": 250,
+      "width": 120,
+      "height": 40,
+      "zIndex": 11,
+      "props": {
+        "onText": "开",
+        "offText": "关",
+        "onColor": "#67C23A",
+        "offColor": "#909399",
+        "showText": true,
+        "disabled": false,
+        "label": "开关"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_slider_12",
+      "type": "slider",
+      "x": 1480,
+      "y": 250,
+      "width": 200,
+      "height": 40,
+      "zIndex": 12,
+      "props": {
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "showInput": true,
+        "showStops": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_select_13",
+      "type": "select",
+      "x": 80,
+      "y": 420,
+      "width": 200,
+      "height": 40,
+      "zIndex": 13,
+      "props": {
+        "placeholder": "请选择",
+        "clearable": true,
+        "options": [
+          {
+            "label": "选项1",
+            "value": "1"
+          },
+          {
+            "label": "选项2",
+            "value": "2"
+          },
+          {
+            "label": "选项3",
+            "value": "3"
+          }
+        ]
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_radio_group_14",
+      "type": "radio-group",
+      "x": 360,
+      "y": 420,
+      "width": 200,
+      "height": 40,
+      "zIndex": 14,
+      "props": {
+        "options": [
+          {
+            "label": "选项1",
+            "value": "1"
+          },
+          {
+            "label": "选项2",
+            "value": "2"
+          },
+          {
+            "label": "选项3",
+            "value": "3"
+          }
+        ]
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_checkbox_group_15",
+      "type": "checkbox-group",
+      "x": 640,
+      "y": 420,
+      "width": 200,
+      "height": 40,
+      "zIndex": 15,
+      "props": {
+        "options": [
+          {
+            "label": "选项1",
+            "value": "1"
+          },
+          {
+            "label": "选项2",
+            "value": "2"
+          },
+          {
+            "label": "选项3",
+            "value": "3"
+          }
+        ]
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_time_picker_16",
+      "type": "time-picker",
+      "x": 920,
+      "y": 420,
+      "width": 200,
+      "height": 40,
+      "zIndex": 16,
+      "props": {
+        "type": "time",
+        "placeholder": "选择时间",
+        "format": "HH:mm:ss",
+        "isRange": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_date_picker_17",
+      "type": "date-picker",
+      "x": 1200,
+      "y": 420,
+      "width": 200,
+      "height": 40,
+      "zIndex": 17,
+      "props": {
+        "type": "date",
+        "placeholder": "选择日期",
+        "format": "YYYY-MM-DD",
+        "isRange": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_color_picker_18",
+      "type": "color-picker",
+      "x": 1480,
+      "y": 420,
+      "width": 100,
+      "height": 40,
+      "zIndex": 18,
+      "props": {
+        "showAlpha": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_rate_19",
+      "type": "rate",
+      "x": 80,
+      "y": 590,
+      "width": 150,
+      "height": 40,
+      "zIndex": 19,
+      "props": {
+        "max": 5,
+        "allowHalf": false,
+        "showText": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_upload_20",
+      "type": "upload",
+      "x": 360,
+      "y": 590,
+      "width": 200,
+      "height": 40,
+      "zIndex": 20,
+      "props": {
+        "action": "/api/upload",
+        "accept": "*",
+        "multiple": false,
+        "drag": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_data_table_21",
+      "type": "data-table",
+      "x": 640,
+      "y": 590,
+      "width": 600,
+      "height": 400,
+      "zIndex": 21,
+      "props": {
+        "columns": [
+          {
+            "prop": "name",
+            "label": "名称",
+            "width": 120
+          },
+          {
+            "prop": "value",
+            "label": "数值",
+            "width": 100
+          },
+          {
+            "prop": "status",
+            "label": "状态",
+            "width": 80
+          }
+        ],
+        "data": [
+          {
+            "name": "产品A",
+            "value": 100,
+            "status": "正常"
+          },
+          {
+            "name": "产品B",
+            "value": 200,
+            "status": "正常"
+          },
+          {
+            "name": "产品C",
+            "value": 150,
+            "status": "异常"
+          }
+        ],
+        "stripe": true,
+        "border": true,
+        "showIndex": true,
+        "pageSize": 10
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_special_table_22",
+      "type": "special-table",
+      "x": 920,
+      "y": 590,
+      "width": 600,
+      "height": 400,
+      "zIndex": 22,
+      "props": {
+        "columns": [
+          {
+            "prop": "name",
+            "label": "名称",
+            "width": 120
+          },
+          {
+            "prop": "value",
+            "label": "数值",
+            "width": 100
+          },
+          {
+            "prop": "status",
+            "label": "状态",
+            "width": 80
+          }
+        ],
+        "data": [
+          {
+            "name": "产品A",
+            "value": 100,
+            "status": "正常"
+          },
+          {
+            "name": "产品B",
+            "value": 200,
+            "status": "正常"
+          },
+          {
+            "name": "产品C",
+            "value": 150,
+            "status": "异常"
+          }
+        ],
+        "stripe": true,
+        "border": true,
+        "showIndex": true,
+        "pageSize": 10
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_stat_card_23",
+      "type": "stat-card",
+      "x": 1200,
+      "y": 590,
+      "width": 200,
+      "height": 100,
+      "zIndex": 23,
+      "props": {
+        "title": "总订单",
+        "value": 0,
+        "bottomText": "+12%",
+        "bottomTextColor": "#67c23a",
+        "suffix": "",
+        "trend": "up",
+        "trendValue": "+12%",
+        "icon": "🛒"
+      },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderRadius": "8px",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_list_24",
+      "type": "list",
+      "x": 1480,
+      "y": 590,
+      "width": 300,
+      "height": 300,
+      "zIndex": 24,
+      "props": {
+        "items": [
+          {
+            "title": "列表项1",
+            "text": "文本内容"
+          },
+          {
+            "title": "列表项2",
+            "text": "文本内容"
+          },
+          {
+            "title": "列表项3",
+            "text": "文本内容"
+          }
+        ],
+        "dataSourceMode": "static",
+        "apiEndpoint": "",
+        "insertIndex": 0
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_tag_group_25",
+      "type": "tag-group",
+      "x": 80,
+      "y": 760,
+      "width": 300,
+      "height": 40,
+      "zIndex": 25,
+      "props": {
+        "tags": [
+          {
+            "label": "标签1",
+            "type": "primary",
+            "color": "",
+            "textColor": "",
+            "closable": false
+          },
+          {
+            "label": "标签2",
+            "type": "success",
+            "color": "",
+            "textColor": "",
+            "closable": false
+          },
+          {
+            "label": "标签3",
+            "type": "warning",
+            "color": "",
+            "textColor": "",
+            "closable": false
+          },
+          {
+            "label": "标签4",
+            "type": "danger",
+            "color": "",
+            "textColor": "",
+            "closable": false
+          }
+        ],
+        "closable": false,
+        "size": "default",
+        "effect": "light",
+        "round": false,
+        "hit": false,
+        "disableTransitions": false,
+        "gap": 6,
+        "wrap": true,
+        "justify": "flex-start"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_avatar_26",
+      "type": "avatar",
+      "x": 360,
+      "y": 760,
+      "width": 50,
+      "height": 50,
+      "zIndex": 26,
+      "props": {
+        "src": "",
+        "name": "用户",
+        "size": 50,
+        "shape": "circle"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_empty_27",
+      "type": "empty",
+      "x": 640,
+      "y": 760,
+      "width": 300,
+      "height": 200,
+      "zIndex": 27,
+      "props": {
+        "description": "暂无数据",
+        "image": ""
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_loading_28",
+      "type": "loading",
+      "x": 920,
+      "y": 760,
+      "width": 100,
+      "height": 100,
+      "zIndex": 28,
+      "props": {
+        "text": "加载中...",
+        "type": "spinner"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_marquee_29",
+      "type": "marquee",
+      "x": 1200,
+      "y": 760,
+      "width": 400,
+      "height": 40,
+      "zIndex": 29,
+      "props": {
+        "text": "欢迎使用工业物联网平台",
+        "speed": 50,
+        "direction": "left",
+        "pauseOnHover": true,
+        "loop": true,
+        "delay": 0,
+        "gap": 32
+      },
+      "style": {
+        "backgroundColor": "#f5f5f5",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_calendar_30",
+      "type": "calendar",
+      "x": 1480,
+      "y": 760,
+      "width": 350,
+      "height": 350,
+      "zIndex": 30,
+      "props": {
+        "value": "2026-05-09"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_tree_31",
+      "type": "tree",
+      "x": 80,
+      "y": 930,
+      "width": 300,
+      "height": 300,
+      "zIndex": 31,
+      "props": {
+        "data": [
+          {
+            "label": "根节点",
+            "children": [
+              {
+                "label": "子节点1"
+              },
+              {
+                "label": "子节点2"
+              }
+            ]
+          }
+        ],
+        "showCheckbox": false,
+        "defaultExpandAll": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_line_chart_32",
+      "type": "line-chart",
+      "x": 360,
+      "y": 930,
+      "width": 400,
+      "height": 300,
+      "zIndex": 32,
+      "props": {
+        "title": "折线图",
+        "xAxisData": [
+          "周一",
+          "周二",
+          "周三",
+          "周四",
+          "周五",
+          "周六",
+          "周日"
+        ],
+        "series": [
+          {
+            "name": "数据1",
+            "data": [
+              120,
+              132,
+              101,
+              134,
+              90,
+              230,
+              210
+            ],
+            "color": "#6368f2"
+          },
+          {
+            "name": "数据2",
+            "data": [
+              220,
+              182,
+              191,
+              234,
+              290,
+              330,
+              310
+            ],
+            "color": "#67C23A"
+          }
+        ],
+        "showLegend": true,
+        "showGrid": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_bar_chart_33",
+      "type": "bar-chart",
+      "x": 640,
+      "y": 930,
+      "width": 400,
+      "height": 300,
+      "zIndex": 33,
+      "props": {
+        "title": "柱状图",
+        "xAxisData": [
+          "一月",
+          "二月",
+          "三月",
+          "四月",
+          "五月",
+          "六月"
+        ],
+        "series": [
+          {
+            "name": "销量",
+            "data": [
+              120,
+              200,
+              150,
+              80,
+              70,
+              110
+            ],
+            "color": "#6368f2"
+          },
+          {
+            "name": "利润",
+            "data": [
+              100,
+              150,
+              120,
+              60,
+              50,
+              90
+            ],
+            "color": "#67C23A"
+          }
+        ],
+        "showLegend": true,
+        "showGrid": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_pie_chart_34",
+      "type": "pie-chart",
+      "x": 920,
+      "y": 930,
+      "width": 300,
+      "height": 300,
+      "zIndex": 34,
+      "props": {
+        "title": "饼图",
+        "data": [
+          {
+            "name": "直接访问",
+            "value": 335
+          },
+          {
+            "name": "邮件营销",
+            "value": 310
+          },
+          {
+            "name": "联盟广告",
+            "value": 234
+          },
+          {
+            "name": "视频广告",
+            "value": 135
+          },
+          {
+            "name": "搜索引擎",
+            "value": 1548
+          }
+        ],
+        "showLegend": true,
+        "radius": [
+          "0%",
+          "70%"
+        ]
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_scatter_chart_35",
+      "type": "scatter-chart",
+      "x": 1200,
+      "y": 930,
+      "width": 400,
+      "height": 300,
+      "zIndex": 35,
+      "props": {
+        "title": "散点图",
+        "xAxisName": "X轴",
+        "yAxisName": "Y轴",
+        "data": [],
+        "symbolSize": 10
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_radar_chart_36",
+      "type": "radar-chart",
+      "x": 1480,
+      "y": 930,
+      "width": 300,
+      "height": 300,
+      "zIndex": 36,
+      "props": {
+        "title": "雷达图",
+        "indicator": [
+          {
+            "name": "销售额",
+            "max": 100
+          },
+          {
+            "name": "订单量",
+            "max": 100
+          },
+          {
+            "name": "客户数",
+            "max": 100
+          },
+          {
+            "name": "好评率",
+            "max": 100
+          },
+          {
+            "name": "复购率",
+            "max": 100
+          }
+        ],
+        "series": [
+          {
+            "name": "实际",
+            "data": [
+              80,
+              90,
+              70,
+              85,
+              60
+            ],
+            "color": "#6368f2"
+          }
+        ]
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_dashboard_chart_37",
+      "type": "dashboard-chart",
+      "x": 80,
+      "y": 1100,
+      "width": 250,
+      "height": 200,
+      "zIndex": 37,
+      "props": {
+        "title": "完成率",
+        "value": 75,
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_heatmap_chart_38",
+      "type": "heatmap-chart",
+      "x": 360,
+      "y": 1100,
+      "width": 400,
+      "height": 300,
+      "zIndex": 38,
+      "props": {
+        "title": "热力图",
+        "xAxisData": [
+          "周一",
+          "周二",
+          "周三",
+          "周四",
+          "周五"
+        ],
+        "yAxisData": [
+          "早上",
+          "中午",
+          "下午",
+          "晚上"
+        ],
+        "data": []
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_funnel_chart_39",
+      "type": "funnel-chart",
+      "x": 640,
+      "y": 1100,
+      "width": 300,
+      "height": 300,
+      "zIndex": 39,
+      "props": {
+        "title": "漏斗图",
+        "data": [
+          {
+            "name": "访问",
+            "value": 100
+          },
+          {
+            "name": "咨询",
+            "value": 80
+          },
+          {
+            "name": "订单",
+            "value": 60
+          },
+          {
+            "name": "支付",
+            "value": 40
+          },
+          {
+            "name": "成交",
+            "value": 20
+          }
+        ]
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_doughnut_chart_40",
+      "type": "doughnut-chart",
+      "x": 920,
+      "y": 1100,
+      "width": 300,
+      "height": 300,
+      "zIndex": 40,
+      "props": {
+        "title": "环形图",
+        "data": [
+          {
+            "name": "类型A",
+            "value": 40
+          },
+          {
+            "name": "类型B",
+            "value": 30
+          },
+          {
+            "name": "类型C",
+            "value": 20
+          },
+          {
+            "name": "类型D",
+            "value": 10
+          }
+        ],
+        "showLegend": true,
+        "radius": [
+          "40%",
+          "70%"
+        ]
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_candlestick_chart_41",
+      "type": "candlestick-chart",
+      "x": 1200,
+      "y": 1100,
+      "width": 400,
+      "height": 300,
+      "zIndex": 41,
+      "props": {
+        "title": "K线图",
+        "xAxisData": [
+          "周一",
+          "周二",
+          "周三",
+          "周四",
+          "周五"
+        ],
+        "data": []
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_boxplot_chart_42",
+      "type": "boxplot-chart",
+      "x": 1480,
+      "y": 1100,
+      "width": 400,
+      "height": 300,
+      "zIndex": 42,
+      "props": {
+        "title": "箱线图",
+        "xAxisData": [
+          "班级A",
+          "班级B",
+          "班级C"
+        ],
+        "series": []
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_sunburst_chart_43",
+      "type": "sunburst-chart",
+      "x": 80,
+      "y": 1270,
+      "width": 400,
+      "height": 400,
+      "zIndex": 43,
+      "props": {
+        "title": "旭日图",
+        "data": []
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_graph_chart_44",
+      "type": "graph-chart",
+      "x": 360,
+      "y": 1270,
+      "width": 400,
+      "height": 400,
+      "zIndex": 44,
+      "props": {
+        "title": "关系图",
+        "nodes": [],
+        "links": [],
+        "layout": "force"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_tree_chart_45",
+      "type": "tree-chart",
+      "x": 640,
+      "y": 1270,
+      "width": 400,
+      "height": 300,
+      "zIndex": 45,
+      "props": {
+        "title": "组织结构",
+        "data": {
+          "name": "总公司",
+          "children": [
+            {
+              "name": "部门A",
+              "children": []
+            },
+            {
+              "name": "部门B",
+              "children": []
+            }
+          ]
+        },
+        "orient": "horizontal"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_calendar_chart_46",
+      "type": "calendar-chart",
+      "x": 920,
+      "y": 1270,
+      "width": 600,
+      "height": 200,
+      "zIndex": 46,
+      "props": {
+        "title": "日历热力图",
+        "year": 2024
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_indicator_47",
+      "type": "indicator",
+      "x": 1200,
+      "y": 1270,
+      "width": 40,
+      "height": 40,
+      "zIndex": 47,
+      "props": {
+        "onColor": "#67C23A",
+        "offColor": "#909399",
+        "blink": false,
+        "blinkInterval": 500
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_number_display_48",
+      "type": "number-display",
+      "x": 1480,
+      "y": 1270,
+      "width": 120,
+      "height": 60,
+      "zIndex": 48,
+      "props": {
+        "precision": 2,
+        "unit": "",
+        "showTrend": false,
+        "trendLength": 20
+      },
+      "style": {
+        "backgroundColor": "#1a1a2e",
+        "color": "#00ff00",
+        "fontSize": "24",
+        "fontFamily": "monospace",
+        "borderRadius": "4px",
+        "textAlign": "center",
+        "fontWeight": "normal"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_gauge_49",
+      "type": "gauge",
+      "x": 80,
+      "y": 1440,
+      "width": 200,
+      "height": 150,
+      "zIndex": 49,
+      "props": {
+        "min": 0,
+        "max": 100,
+        "startAngle": 135,
+        "endAngle": 45,
+        "unit": "",
+        "ranges": [
+          {
+            "min": 0,
+            "max": 30,
+            "color": "#67C23A"
+          },
+          {
+            "min": 30,
+            "max": 70,
+            "color": "#E6A23C"
+          },
+          {
+            "min": 70,
+            "max": 100,
+            "color": "#F56C6C"
+          }
+        ]
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_thermometer_50",
+      "type": "thermometer",
+      "x": 360,
+      "y": 1440,
+      "width": 60,
+      "height": 180,
+      "zIndex": 50,
+      "props": {
+        "min": -20,
+        "max": 120,
+        "unit": "°C",
+        "showScale": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_progress_bar_51",
+      "type": "progress-bar",
+      "x": 640,
+      "y": 1440,
+      "width": 200,
+      "height": 20,
+      "zIndex": 51,
+      "props": {
+        "min": 0,
+        "max": 100,
+        "showLabel": true,
+        "showPercentage": true,
+        "status": "normal"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_bar_meter_52",
+      "type": "bar-meter",
+      "x": 920,
+      "y": 1440,
+      "width": 250,
+      "height": 40,
+      "zIndex": 52,
+      "props": {
+        "min": 0,
+        "max": 100,
+        "direction": "right",
+        "showValue": true,
+        "segments": 10
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_led_matrix_53",
+      "type": "led-matrix",
+      "x": 1200,
+      "y": 1440,
+      "width": 200,
+      "height": 80,
+      "zIndex": 53,
+      "props": {
+        "rows": 8,
+        "cols": 24,
+        "onColor": "#00ff00",
+        "offColor": "#003300",
+        "text": ""
+      },
+      "style": {
+        "backgroundColor": "#000000",
+        "fontFamily": "monospace",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_valve_54",
+      "type": "valve",
+      "x": 1480,
+      "y": 1440,
+      "width": 60,
+      "height": 100,
+      "zIndex": 54,
+      "props": {
+        "open": false,
+        "showLabel": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_motor_55",
+      "type": "motor",
+      "x": 80,
+      "y": 1610,
+      "width": 80,
+      "height": 80,
+      "zIndex": 55,
+      "props": {
+        "running": false,
+        "speed": 0,
+        "showSpeed": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_tank_level_56",
+      "type": "tank-level",
+      "x": 360,
+      "y": 1610,
+      "width": 100,
+      "height": 200,
+      "zIndex": 56,
+      "props": {
+        "min": 0,
+        "max": 100,
+        "unit": "%",
+        "showScale": true,
+        "liquidColor": "#3498db"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_button_panel_57",
+      "type": "button-panel",
+      "x": 640,
+      "y": 1610,
+      "width": 200,
+      "height": 120,
+      "zIndex": 57,
+      "props": {
+        "buttons": [
+          {
+            "id": "btn1",
+            "label": "启动",
+            "color": "#67C23A"
+          },
+          {
+            "id": "btn2",
+            "label": "停止",
+            "color": "#F56C6C"
+          },
+          {
+            "id": "btn3",
+            "label": "复位",
+            "color": "#E6A23C"
+          }
+        ],
+        "layout": "horizontal"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_alarm_58",
+      "type": "alarm",
+      "x": 920,
+      "y": 1610,
+      "width": 100,
+      "height": 60,
+      "zIndex": 58,
+      "props": {
+        "level": "info",
+        "message": "正常",
+        "canAcknowledge": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_state_display_59",
+      "type": "state-display",
+      "x": 1200,
+      "y": 1610,
+      "width": 300,
+      "height": 150,
+      "zIndex": 59,
+      "props": {
+        "states": [
+          {
+            "id": "idle",
+            "label": "空闲",
+            "color": "#909399",
+            "icon": "⏸"
+          },
+          {
+            "id": "running",
+            "label": "运行",
+            "color": "#67C23A",
+            "icon": "▶"
+          },
+          {
+            "id": "warning",
+            "label": "警告",
+            "color": "#E6A23C",
+            "icon": "⚠"
+          },
+          {
+            "id": "error",
+            "label": "故障",
+            "color": "#F56C6C",
+            "icon": "✖"
+          }
+        ],
+        "currentState": "idle",
+        "showHistory": false
+      },
+      "style": {
+        "backgroundColor": "#f5f5f5",
+        "borderRadius": "4px",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_compass_60",
+      "type": "compass",
+      "x": 1480,
+      "y": 1610,
+      "width": 150,
+      "height": 150,
+      "zIndex": 60,
+      "props": {
+        "value": 0,
+        "min": 0,
+        "max": 360,
+        "showDegree": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_batch_panel_61",
+      "type": "batch-panel",
+      "x": 80,
+      "y": 1780,
+      "width": 400,
+      "height": 300,
+      "zIndex": 61,
+      "props": {
+        "items": [
+          {
+            "id": 1,
+            "name": "产品A",
+            "selected": false
+          },
+          {
+            "id": 2,
+            "name": "产品B",
+            "selected": false
+          },
+          {
+            "id": 3,
+            "name": "产品C",
+            "selected": false
+          }
+        ],
+        "mode": "multi"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_video_player_62",
+      "type": "video-player",
+      "x": 360,
+      "y": 1780,
+      "width": 400,
+      "height": 300,
+      "zIndex": 62,
+      "props": {
+        "src": "",
+        "autoplay": false,
+        "controls": true,
+        "loop": false,
+        "muted": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_camera_preview_63",
+      "type": "camera-preview",
+      "x": 640,
+      "y": 1780,
+      "width": 320,
+      "height": 240,
+      "zIndex": 63,
+      "props": {
+        "cameraId": "",
+        "resolution": "640x480",
+        "flip": false,
+        "mirror": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_carousel_64",
+      "type": "carousel",
+      "x": 920,
+      "y": 1780,
+      "width": 400,
+      "height": 250,
+      "zIndex": 64,
+      "props": {
+        "images": [
+          {
+            "src": "",
+            "alt": "图片1"
+          },
+          {
+            "src": "",
+            "alt": "图片2"
+          },
+          {
+            "src": "",
+            "alt": "图片3"
+          }
+        ],
+        "autoplay": true,
+        "interval": 3000,
+        "indicatorPosition": "bottom"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_tts_65",
+      "type": "tts",
+      "x": 1200,
+      "y": 1780,
+      "width": 200,
+      "height": 60,
+      "zIndex": 65,
+      "props": {
+        "volume": 1,
+        "rate": 1,
+        "pitch": 1,
+        "voice": ""
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_audio_player_66",
+      "type": "audio-player",
+      "x": 1480,
+      "y": 1780,
+      "width": 300,
+      "height": 60,
+      "zIndex": 66,
+      "props": {
+        "src": "",
+        "autoplay": false,
+        "loop": false,
+        "showVolume": true
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_svg_67",
+      "type": "svg",
+      "x": 80,
+      "y": 1950,
+      "width": 200,
+      "height": 200,
+      "zIndex": 67,
+      "props": {
+        "content": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#6368f2\"/></svg>"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_panel_68",
+      "type": "panel",
+      "x": 360,
+      "y": 1950,
+      "width": 300,
+      "height": 200,
+      "zIndex": 68,
+      "props": {
+        "title": "面板标题",
+        "showHeader": true,
+        "collapsible": false,
+        "collapsed": false,
+        "border": true
+      },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderRadius": "4px",
+        "border": "1px solid #e0e0e0",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_tabs_69",
+      "type": "tabs",
+      "x": 640,
+      "y": 1950,
+      "width": 400,
+      "height": 300,
+      "zIndex": 69,
+      "props": {
+        "tabs": [
+          {
+            "id": "tab1",
+            "title": "页面1",
+            "closable": false
+          },
+          {
+            "id": "tab2",
+            "title": "页面2",
+            "closable": true
+          },
+          {
+            "id": "tab3",
+            "title": "页面3",
+            "closable": true
+          }
+        ],
+        "activeTab": "tab1",
+        "tabStyle": "default",
+        "tabPosition": "top"
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_collapse_70",
+      "type": "collapse",
+      "x": 920,
+      "y": 1950,
+      "width": 300,
+      "height": 200,
+      "zIndex": 70,
+      "props": {
+        "items": [
+          {
+            "id": "p1",
+            "title": "面板1",
+            "content": "内容1",
+            "expanded": true
+          },
+          {
+            "id": "p2",
+            "title": "面板2",
+            "content": "内容2",
+            "expanded": false
+          }
+        ],
+        "accordion": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_card_71",
+      "type": "card",
+      "x": 1200,
+      "y": 1950,
+      "width": 250,
+      "height": 180,
+      "zIndex": 71,
+      "props": {
+        "title": "卡片标题",
+        "content": "卡片内容",
+        "image": "",
+        "footer": "",
+        "shadow": "hover"
+      },
+      "style": {
+        "borderRadius": "8px",
+        "overflow": "hidden",
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_grid_72",
+      "type": "grid",
+      "x": 1480,
+      "y": 1950,
+      "width": 400,
+      "height": 300,
+      "zIndex": 72,
+      "props": {
+        "columns": 3,
+        "rows": 2,
+        "gap": 10
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_flex_73",
+      "type": "flex",
+      "x": 80,
+      "y": 2120,
+      "width": 400,
+      "height": 100,
+      "zIndex": 73,
+      "props": {
+        "direction": "row",
+        "justify": "start",
+        "align": "stretch",
+        "wrap": false
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_columns_74",
+      "type": "columns",
+      "x": 360,
+      "y": 2120,
+      "width": 600,
+      "height": 300,
+      "zIndex": 74,
+      "props": {
+        "columns": [
+          {
+            "width": "50%",
+            "content": ""
+          },
+          {
+            "width": "50%",
+            "content": ""
+          }
+        ],
+        "gutter": 10
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_steps_75",
+      "type": "steps",
+      "x": 640,
+      "y": 2120,
+      "width": 600,
+      "height": 80,
+      "zIndex": 75,
+      "props": {
+        "steps": [
+          {
+            "title": "步骤1",
+            "description": "描述"
+          },
+          {
+            "title": "步骤2",
+            "description": "描述"
+          },
+          {
+            "title": "步骤3",
+            "description": "描述"
+          }
+        ],
+        "active": 0,
+        "direction": "horizontal",
+        "titleColor": "#303133",
+        "titleSize": 14,
+        "titleWeight": 600,
+        "descriptionColor": "#909399",
+        "descriptionSize": 12,
+        "descriptionLineHeight": 1.5,
+        "activeColor": "#6368f2",
+        "inactiveColor": "#c0c4cc",
+        "iconSize": 24,
+        "space": 0
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    },
+    {
+      "id": "cmp_timeline_76",
+      "type": "timeline",
+      "x": 920,
+      "y": 2120,
+      "width": 300,
+      "height": 400,
+      "zIndex": 76,
+      "props": {
+        "items": [
+          {
+            "time": "09:00",
+            "title": "事件1",
+            "content": "内容"
+          },
+          {
+            "time": "12:00",
+            "title": "事件2",
+            "content": "内容"
+          },
+          {
+            "time": "18:00",
+            "title": "事件3",
+            "content": "内容"
+          }
+        ],
+        "direction": "vertical",
+        "titleColor": "#303133",
+        "titleSize": 14,
+        "titleWeight": 600,
+        "contentColor": "#606266",
+        "contentSize": 13,
+        "contentLineHeight": 1.6,
+        "timeColor": "#909399",
+        "timeSize": 12,
+        "nodeColor": "#6368f2",
+        "itemGap": 16,
+        "leftGap": 18
+      },
+      "style": {
+        "backgroundColor": "transparent",
+        "fontSize": "14",
+        "fontWeight": "normal",
+        "color": "#303133",
+        "textAlign": "left"
+      },
+      "bindType": "",
+      "bindVar": "",
+      "varFlowId": "",
+      "flowNodeSeq": "",
+      "flowNodeOutputName": "",
+      "actions": {
+        "actionType": "",
+        "flowId": "",
+        "varName": "",
+        "varValue": ""
+      },
+      "visible": true,
+      "condition": ""
+    }
+  ]
+}

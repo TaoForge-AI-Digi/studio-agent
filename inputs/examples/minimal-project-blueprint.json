@@ -1,0 +1,43 @@
+{
+  "project": {
+    "name": "Temperature Demo",
+    "summary": "Read one temperature value from a Modbus device and show it on a page."
+  },
+  "flowsPlan": [
+    {
+      "id": "flow_poll_temp",
+      "name": "Poll Temperature",
+      "type": "loop",
+      "purpose": "Read current temperature every 5 seconds."
+    }
+  ],
+  "pagesPlan": [
+    {
+      "id": "page_dashboard",
+      "name": "Dashboard",
+      "purpose": "Show current temperature and allow manual refresh."
+    }
+  ],
+  "variablesPlan": [
+    {
+      "id": "var_current_temp",
+      "name": "Current Temperature",
+      "key": "currentTemp",
+      "type": "number",
+      "purpose": "Current temperature from device.",
+      "file": "variables/current_temp.json",
+      "default": 0
+    }
+  ],
+  "devicesPlan": [
+    {
+      "id": "dev_temp_sensor",
+      "type": "modbus_tcp",
+      "purpose": "Temperature source.",
+      "file": "devices/temp_sensor.json"
+    }
+  ],
+  "questions": [
+    "What is the Modbus register address for the temperature point?"
+  ]
+}

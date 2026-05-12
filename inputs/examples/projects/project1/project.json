@@ -1,0 +1,6 @@
+{
+  "id": "project1",
+  "name": "Temperature Demo",
+  "description": "Read one temperature value from a Modbus device and show it on a page.",
+  "version": "0.1.0"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "page_dashboard",
+  "name": "Dashboard",
+  "route": "/dashboard",
+  "components": [
+    {
+      "id": "txt_title",
+      "type": "text",
+      "props": {
+        "text": "Temperature Dashboard"
+      }
+    },
+    {
+      "id": "card_temp",
+      "type": "valueCard",
+      "props": {
+        "title": "Current Temperature",
+        "unit": "C"
+      },
+      "bindings": {
+        "valueVarKey": "currentTemp"
+      }
+    },
+    {
+      "id": "btn_refresh",
+      "type": "button",
+      "props": {
+        "label": "Manual Refresh"
+      },
+      "events": [
+        {
+          "event": "click",
+          "action": "triggerFlow",
+          "targetFlowId": "flow_manual_refresh"
+        }
+      ]
+    }
+  ]
+}

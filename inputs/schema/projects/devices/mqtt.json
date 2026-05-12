@@ -1,0 +1,161 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MQTT设备",
+  "description": "MQTT 协议设备配置",
+  "type": "object",
+  "required": ["id", "name", "protocol", "connection"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "设备唯一标识符",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "设备名称"
+    },
+    "protocol": {
+      "type": "string",
+      "const": "mqtt"
+    },
+    "description": {
+      "type": "string",
+      "description": "设备描述"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "是否启用",
+      "default": true
+    },
+    "online": {
+      "type": "boolean",
+      "description": "在线状态",
+      "default": false
+    },
+    "groupName": {
+      "type": "string",
+      "description": "设备分组名称"
+    },
+    "createTime": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "updateTime": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "lastHeartbeat": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "connection": {
+      "$ref": "#/definitions/MqttConnection"
+    },
+    "variables": {
+      "type": "array",
+      "description": "设备变量列表",
+      "items": {
+        "$ref": "#/definitions/MqttVariable"
+      }
+    }
+  },
+  "definitions": {
+    "MqttConnection": {
+      "type": "object",
+      "description": "MQTT 连接参数",
+      "required": ["brokerUrl"],
+      "properties": {
+        "brokerUrl": {
+          "type": "string",
+          "description": "MQTT Broker地址",
+          "examples": ["tcp://localhost:1883", "mqtt://broker.example.com:1883"]
+        },
+        "clientId": {
+          "type": "string",
+          "description": "客户端ID"
+        },
+        "username": {
+          "type": "string",
+          "description": "用户名"
+        },
+        "password": {
+          "type": "string",
+          "description": "密码"
+        },
+        "qos": {
+          "type": "integer",
+          "description": "QoS级别",
+          "enum": [0, 1, 2],
+          "default": 1
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "超时时间（毫秒）",
+          "default": 30000
+        },
+        "cleanSession": {
+          "type": "boolean",
+          "description": "是否清除会话",
+          "default": true
+        },
+        "keepAliveIntervalSec": {
+          "type": "integer",
+          "description": "心跳间隔（秒）",
+          "default": 60
+        },
+        "publishTopic": {
+          "type": "string",
+          "description": "默认发布主题"
+        },
+        "subscribeTopic": {
+          "type": "string",
+          "description": "默认订阅主题"
+        }
+      }
+    },
+    "MqttVariable": {
+      "type": "object",
+      "description": "MQTT 变量定义",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "变量名称"
+        },
+        "topic": {
+          "type": "string",
+          "description": "MQTT主题"
+        },
+        "qos": {
+          "type": "integer",
+          "description": "QoS级别"
+        },
+        "description": {
+          "type": "string",
+          "description": "变量描述"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "mqtt_device_001",
+      "name": "MQTT设备",
+      "protocol": "mqtt",
+      "enabled": true,
+      "online": false,
+      "connection": {
+        "brokerUrl": "tcp://localhost:1883",
+        "clientId": "mqtt_client_001",
+        "username": "",
+        "password": "",
+        "qos": 1,
+        "timeoutMs": 30000,
+        "cleanSession": true,
+        "keepAliveIntervalSec": 60,
+        "publishTopic": "device/001/data",
+        "subscribeTopic": "device/001/control"
+      },
+      "variables": []
+    }
+  ]
+}

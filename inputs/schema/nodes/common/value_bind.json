@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "全局变量修改节点",
+  "description": "修改项目中定义的全局变量的值",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "value_bind",
+      "description": "节点类型：固定为 value_bind"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "修改项目中定义的全局变量的值"
+    },
+    "config": {
+      "type": "object",
+      "required": ["variableId", "value"],
+      "description": "节点配置",
+      "properties": {
+        "variableId": {
+          "type": "string",
+          "description": "目标全局变量ID",
+          "examples": ["temp_value", "sn_code"]
+        },
+        "value": {
+          "description": "新的变量值，支持多种值来源",
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "直接字符串值"
+            },
+            {
+              "type": "number",
+              "description": "直接数值"
+            },
+            {
+              "type": "boolean",
+              "description": "直接布尔值"
+            },
+            {
+              "type": "object",
+              "description": "值来源配置",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["fixed", "global", "node"],
+                  "description": "值来源类型: fixed=固定值, global=全局变量, node=节点输出"
+                },
+                "fixed": {
+                  "description": "固定值（当type=fixed时）"
+                },
+                "globalId": {
+                  "type": "string",
+                  "description": "全局变量ID（当type=global时），完整引用为 ${G:globalId}",
+                  "examples": ["temp_value", "system_config"]
+                },
+                "var": {
+                  "type": "string",
+                  "description": "节点输出引用（当type=node时），格式: ${flowId:nodeSeq:varName}",
+                  "examples": ["${modbus_read:5:temperature}"]
+                }
+              },
+              "required": ["type"]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "nodeId": "value_bind",
+      "name": "更新温度",
+      "config": {
+        "variableId": "temp_value",
+        "value": {
+          "type": "node",
+          "var": "modbus_read:5:temperature"
+        }
+      }
+    },
+    {
+      "nodeId": "value_bind",
+      "name": "设置固定值",
+      "config": {
+        "variableId": "sn_code",
+        "value": "SN-2024-001"
+      }
+    },
+    {
+      "nodeId": "value_bind",
+      "name": "从全局变量获取",
+      "config": {
+        "variableId": "temp_fahrenheit",
+        "value": {
+          "type": "global",
+          "globalId": "temp_celsius"
+        }
+      }
+    }
+  ]
+}

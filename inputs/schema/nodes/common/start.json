@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "开始节点",
+  "description": "流程的开始入口节点，每个流程必须以开始节点开头",
+  "type": "object",
+  "required": ["nodeId", "name"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "start",
+      "description": "节点类型：固定为 start"
+    },
+    "name": {
+      "type": "string",
+      "default": "开始",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "流程的开始入口节点，每个流程必须以开始节点开头"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "dev_temp_sensor",
+  "name": "Temperature Sensor",
+  "type": "modbus_tcp",
+  "config": {
+    "host": "192.168.1.10",
+    "port": 502,
+    "unitId": 1
+  },
+  "points": [
+    {
+      "key": "temperature",
+      "name": "Temperature",
+      "valueType": "number",
+      "address": "holding:100"
+    }
+  ]
+}

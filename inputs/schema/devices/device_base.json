@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "设备基础属性",
+  "description": "所有设备类型的共同属性定义",
+  "type": "object",
+  "required": ["id", "name", "protocol"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "设备唯一标识符",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "设备名称"
+    },
+    "protocol": {
+      "type": "string",
+      "description": "设备协议类型",
+      "enum": ["modbus_tcp", "modbus_rtu", "modbus_tcp_server", "tcp", "http", "mqtt", "ttl"]
+    },
+    "description": {
+      "type": "string",
+      "description": "设备描述"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "是否启用",
+      "default": true
+    },
+    "online": {
+      "type": "boolean",
+      "description": "在线状态",
+      "default": false
+    },
+    "groupName": {
+      "type": "string",
+      "description": "设备分组名称"
+    },
+    "createTime": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "创建时间"
+    },
+    "updateTime": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "更新时间"
+    },
+    "lastHeartbeat": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "最后心跳时间"
+    }
+  }
+}

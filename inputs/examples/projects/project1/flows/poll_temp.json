@@ -1,0 +1,40 @@
+{
+  "id": "flow_poll_temp",
+  "name": "Poll Temperature",
+  "type": "loop",
+  "loopIntervalMs": 5000,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "start",
+      "config": {}
+    },
+    {
+      "id": "n2",
+      "type": "readDevice",
+      "config": {
+        "deviceId": "dev_temp_sensor",
+        "point": "temperature"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "setGlobalVar",
+      "config": {
+        "varKey": "currentTemp"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "n1",
+      "target": "n2",
+      "branch": "default"
+    },
+    {
+      "source": "n2",
+      "target": "n3",
+      "branch": "default"
+    }
+  ]
+}

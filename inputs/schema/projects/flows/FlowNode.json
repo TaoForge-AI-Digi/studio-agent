@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "流程节点",
+  "description": "流程中的节点定义，包含节点配置和连接信息",
+  "type": "object",
+  "required": ["seq", "nodeId", "name"],
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "description": "节点序号，用于执行顺序"
+    },
+    "nodeId": {
+      "type": "string",
+      "description": "节点类型标识，如 start, end, delay, modbus_tcp_read 等"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "description": "节点描述"
+    },
+    "x": {
+      "type": "number",
+      "description": "节点在设计器中的X坐标"
+    },
+    "y": {
+      "type": "number",
+      "description": "节点在设计器中的Y坐标"
+    },
+    "config": {
+      "type": "object",
+      "description": "节点配置参数，具体字段根据节点类型不同而不同",
+      "additionalProperties": true
+    },
+    "connection": {
+      "type": "object",
+      "description": "节点连接配置，用于流程执行时的分支选择",
+      "properties": {
+        "normal": {
+          "type": ["integer", "array"],
+          "description": "普通输出端口连接的下一个节点序号，或多个节点序号数组"
+        },
+        "true": {
+          "type": ["integer", "array"],
+          "description": "条件为真时连接的下一个节点序号，或多个节点序号数组"
+        },
+        "false": {
+          "type": ["integer", "array"],
+
+          "description": "条件为假时连接的下一个节点序号，或多个节点序号数组"
+        }
+      }
+    },
+    "connectionCount": {
+      "type": "integer",
+      "description": "输出连接数量"
+    },
+    "outputs": {
+      "type": "object",
+      "description": "节点输出变量定义",
+      "additionalProperties": {
+        "$ref": "#/definitions/VariableDefinition"
+      }
+    }
+  },
+  "definitions": {
+    "VariableDefinition": {
+      "type": "object",
+      "description": "变量定义",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "变量类型，如 string, number, boolean"
+        },
+        "defaultValue": {
+          "type": ["string", "number", "boolean", "null"],
+          "description": "默认值"
+        },
+        "description": {
+          "type": "string",
+          "description": "变量描述"
+        }
+      }
+    }
+  }
+}

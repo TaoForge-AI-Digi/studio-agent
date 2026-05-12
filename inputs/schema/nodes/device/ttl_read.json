@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TTL读取节点",
+  "description": "从 TTL 接口设备读取电平信号数据",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "ttl_read",
+      "description": "节点类型：固定为 ttl_read"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "从 TTL 接口设备读取电平信号数据"
+    },
+    "config": {
+      "type": "object",
+      "required": ["deviceId"],
+      "description": "节点配置",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "设备ID",
+          "example": "ttl_sensor_001"
+        },
+        "removeLineBreak": {
+          "type": "string",
+          "description": "去除换行符"
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "description": "输出变量定义",
+      "properties": {
+        "变量名": {
+          "type": "number" ,
+          "description": "type是变量的数据类型"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "nodeId": "ttl_read",
+      "name": "TTL读取",
+      "config": {
+        "removeLineBreak": "\\r",
+        "deviceId": "15e9f33d-ace6-4aa0-a894-c382f6b05ee4"
+      },
+      "outputs": {
+        "out1": {
+          "description": "",
+          "type": "float"
+        }
+      }
+    }
+  ]
+}

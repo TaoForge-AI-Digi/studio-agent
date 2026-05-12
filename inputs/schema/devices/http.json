@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HTTP设备",
+  "description": "HTTP 协议设备配置",
+  "type": "object",
+  "required": ["id", "name", "protocol", "connection"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "设备唯一标识符",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "设备名称"
+    },
+    "protocol": {
+      "type": "string",
+      "const": "http"
+    },
+    "description": {
+      "type": "string",
+      "description": "设备描述"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "是否启用",
+      "default": true
+    },
+    "online": {
+      "type": "boolean",
+      "description": "在线状态",
+      "default": false
+    },
+    "groupName": {
+      "type": "string",
+      "description": "设备分组名称"
+    },
+    "createTime": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "updateTime": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "lastHeartbeat": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "connection": {
+      "$ref": "#/definitions/HttpConnection"
+    },
+    "variables": {
+      "type": "array",
+      "description": "设备变量列表",
+      "items": {
+        "$ref": "#/definitions/HttpVariable"
+      }
+    }
+  },
+  "definitions": {
+    "HttpConnection": {
+      "type": "object",
+      "description": "HTTP 连接参数",
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "请求URL",
+          "default": "http://localhost",
+          "format": "uri"
+        },
+        "method": {
+          "type": "string",
+          "description": "HTTP 方法",
+          "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"],
+          "default": "GET"
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "超时时间（毫秒）",
+          "default": 30000,
+          "minimum": 100
+        },
+        "encoding": {
+          "type": "string",
+          "description": "字符编码",
+          "default": "UTF-8"
+        },
+        "headers": {
+          "type": "object",
+          "description": "请求头",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "HttpVariable": {
+      "type": "object",
+      "description": "HTTP 变量定义",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "变量名称"
+        },
+        "path": {
+          "type": "string",
+          "description": "API路径"
+        },
+        "dataType": {
+          "type": "string",
+          "description": "数据类型"
+        },
+        "description": {
+          "type": "string",
+          "description": "变量描述"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "http_device_001",
+      "name": "HTTP设备",
+      "protocol": "http",
+      "enabled": true,
+      "online": false,
+      "connection": {
+        "url": "http://localhost:8080/api",
+        "method": "GET",
+        "timeoutMs": 30000,
+        "encoding": "UTF-8",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "variables": []
+    }
+  ]
+}

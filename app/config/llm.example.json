@@ -1,0 +1,49 @@
+{
+  "activeProvider": "deepseek",
+  "providers": {
+    "deepseek": {
+      "type": "openai-compatible",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "apiKey": "",
+      "timeoutMs": 60000,
+      "models": ["deepseek-v4-flash", "deepseek-v4-pro"],
+      "model": "deepseek-v4-pro",
+      "analysisModel": "deepseek-v4-pro",
+      "blueprintModel": "deepseek-v4-flash",
+      "generationModel": "deepseek-v4-flash"
+    },
+    "openai": {
+      "type": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKey": "",
+      "timeoutMs": 60000,
+      "models": ["gpt-4.1-mini", "gpt-4.1", "gpt-4o-mini"],
+      "model": "gpt-4.1-mini",
+      "analysisModel": "gpt-4.1-mini",
+      "blueprintModel": "gpt-4.1-mini",
+      "generationModel": "gpt-4.1-mini"
+    },
+    "glm": {
+      "type": "openai-compatible",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiKey": "",
+      "timeoutMs": 60000,
+      "models": ["glm-4-air", "glm-4-flash"],
+      "model": "glm-4-air",
+      "analysisModel": "glm-4-air",
+      "blueprintModel": "glm-4-flash",
+      "generationModel": "glm-4-flash"
+    },
+    "custom": {
+      "type": "openai-compatible",
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "apiKey": "",
+      "timeoutMs": 60000,
+      "models": ["your-model-name"],
+      "model": "your-model-name",
+      "analysisModel": "your-model-name",
+      "blueprintModel": "your-model-name",
+      "generationModel": "your-model-name"
+    }
+  }
+}

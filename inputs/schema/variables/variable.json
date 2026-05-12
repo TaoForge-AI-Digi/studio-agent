@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "全局变量",
+  "description": "单个全局变量的定义和当前值",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "变量名称（唯一标识）"
+    },
+    "description": {
+      "type": "string",
+      "description": "变量描述"
+    },
+    "dataType": {
+      "type": "string",
+      "description": "数据类型",
+      "enum": ["string", "number", "float", "integer", "boolean", "object", "array"],
+      "default": "string"
+    },
+    "defaultValue": {
+      "type": ["string", "number", "boolean", "null"],
+      "description": "默认值"
+    },
+    "currentValue": {
+      "type": ["string", "number", "boolean", "null"],
+      "description": "当前值"
+    },
+    "editable": {
+      "type": "boolean",
+      "description": "是否可编辑",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "是否启用",
+      "default": true
+    },
+    "updateTime": {
+      "type": "integer",
+      "description": "最后更新时间戳（毫秒）"
+    }
+  },
+  "examples": [
+    {
+      "name": "temp_value",
+      "description": "当前温度（°C）",
+      "dataType": "float",
+      "defaultValue": "0.0",
+      "currentValue": 25.5,
+      "editable": true,
+      "enabled": true,
+      "updateTime": 1640000000000
+    },
+    {
+      "name": "sn_code",
+      "description": "当前上机产品的 SN 码",
+      "dataType": "string",
+      "defaultValue": "",
+      "currentValue": "SN123456789",
+      "editable": true,
+      "enabled": true,
+      "updateTime": 1640000000000
+    }
+  ]
+}

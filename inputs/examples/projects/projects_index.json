@@ -1,0 +1,10 @@
+{
+  "projects": [
+    {
+      "id": "project1",
+      "name": "Temperature Demo",
+      "path": "project1",
+      "description": "Minimal demo project."
+    }
+  ]
+}

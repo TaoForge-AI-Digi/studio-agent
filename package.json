@@ -1,0 +1,9 @@
+{
+  "name": "chatserver-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal AI-assisted low-code project generator MVP",
+  "scripts": {
+    "start": "node app/src/server.js"
+  }
+}

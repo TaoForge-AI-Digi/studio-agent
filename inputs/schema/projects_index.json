@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "项目索引",
+  "description": "所有项目的索引文件，存储所有项目的元信息",
+  "type": "object",
+  "required": ["projects"],
+  "properties": {
+    "projects": {
+      "type": "array",
+      "description": "项目列表",
+      "items": {
+        "$ref": "#/definitions/ProjectMeta"
+      }
+    }
+  },
+  "definitions": {
+    "ProjectMeta": {
+      "type": "object",
+      "description": "项目元信息摘要",
+      "required": ["id", "name", "version"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "项目唯一标识符",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "项目名称"
+        },
+        "version": {
+          "type": "string",
+          "description": "项目版本号",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "description": {
+          "type": "string",
+          "description": "项目描述"
+        },
+        "author": {
+          "type": "string",
+          "description": "项目作者"
+        },
+        "tags": {
+          "type": "array",
+          "description": "项目标签",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "模拟值节点",
+  "description": "生成模拟数据值，用于测试和演示",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "mock_value",
+      "description": "节点类型：固定为 mock_value"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "生成模拟数据值，用于测试和演示"
+    },
+    "config": {
+      "type": "object",
+      "description": "节点配置",
+      "properties": {
+        "min_value": {
+          "type": "number",
+          "description": "最小值",
+          "default": 0,
+          "examples": [0]
+        },
+        "max_value": {
+          "type": "number",
+          "description": "最大值",
+          "default": 100,
+          "examples": [100]
+        },
+        "delay": {
+          "type": "number",
+          "description": "延迟时间（毫秒），生成前等待时间",
+          "default": 0,
+          "minimum": 0
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "description": "输出变量定义",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "nodeId": "mock_value",
+      "name": "模拟温度",
+      "config": {
+        "min_value": 20,
+        "max_value": 40,
+        "delay": 100
+      },
+      "outputs": {
+        "temperature": {}
+      }
+    }
+  ]
+}

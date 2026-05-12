@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TCP读取节点",
+  "description": "通过 TCP 协议从设备读取数据",
+  "type": "object",
+  "required": ["nodeId", "name", "config"],
+  "properties": {
+    "nodeId": {
+      "type": "string",
+      "const": "tcp_read",
+      "description": "节点类型：固定为 tcp_read"
+    },
+    "name": {
+      "type": "string",
+      "description": "节点显示名称"
+    },
+    "description": {
+      "type": "string",
+      "default": "通过 TCP 协议从设备读取数据"
+    },
+    "config": {
+      "type": "object",
+      "required": ["deviceId"],
+      "description": "节点配置",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "设备ID",
+          "examples": ["tcp_device_001"]
+        },
+        "commandSource": {
+          "type": "string",
+          "description": "写入值，支持多种值来源配置,数据来源，固定值，节点变量引用（格式为flowId:nodeSeq:varName）,全局变量引用（格式为global:全局变量Id）"
+
+        },
+        "readMode": {
+          "type": "string",
+          "description": "读取模式",
+          "enum": ["delimiter", "fixed"],
+          "default": "delimiter"
+        },
+        "delimiter": {
+          "type": "string",
+          "description": "分隔符（readMode=delimiter时）",
+          "default": "\\r\\n"
+        },
+        "fixedLength": {
+          "type": "integer",
+          "description": "固定长度（readMode=fixed时）",
+          "default": 10,
+          "minimum": 1
+        },
+        "trimWhitespace": {
+          "type": "boolean",
+          "description": "是否去空格",
+          "default": true
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "description": "输出变量定义",
+      "properties": {
+        "变量名": {
+          "type": "number" ,
+          "description": "type是变量的数据类型"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "config": {
+        "fixedLength": 10,
+        "delimiter": "\\r",
+        "trimWhitespace": true,
+        "deviceId": "a0a8177c-7d3d-4d68-a157-374a22c5e802",
+        "commandSource": "${global:cad025641a82431eab8cc978265d1426}",
+        "readMode": "delimiter"
+      },
+      "connection": {},
+      "connectionCount": 0,
+      "description": "",
+      "name": "TCP读取_20",
+      "nodeId": "tcp_read",
+      "outputs": {
+        "out1": {
+          "description": "",
+          "type": "float"
+        }
+      },
+      "seq": 20,
+      "x": 252.37529831176982,
+      "y": 348.2271009108595
+    }
+  ]
+}

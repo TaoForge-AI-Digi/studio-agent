@@ -1,0 +1,9 @@
+{
+  "id": "var_current_temp",
+  "name": "Current Temperature",
+  "key": "currentTemp",
+  "type": "number",
+  "default": 0,
+  "description": "Current temperature from device.",
+  "scope": "global"
+}

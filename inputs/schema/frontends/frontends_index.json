@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "前端页面索引",
+  "description": "项目下所有前端页面的索引文件",
+  "type": "object",
+  "required": ["frontend"],
+  "properties": {
+    "frontend": {
+      "type": "array",
+      "description": "前端页面列表",
+      "items": {
+        "$ref": "#/definitions/FrontendIndex"
+      }
+    }
+  },
+  "definitions": {
+    "FrontendIndex": {
+      "type": "object",
+      "description": "前端页面索引项",
+      "required": ["id", "name"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "页面ID"
+        },
+        "name": {
+          "type": "string",
+          "description": "页面名称"
+        },
+        "description": {
+          "type": "string",
+          "description": "页面描述"
+        }
+      }
+    }
+  }
+}

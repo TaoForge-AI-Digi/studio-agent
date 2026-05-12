@@ -1,0 +1,198 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Modbus TCP设备",
+  "description": "Modbus TCP 协议设备配置",
+  "type": "object",
+  "required": ["id", "name", "protocol", "connection"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "设备唯一标识符",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "设备名称"
+    },
+    "protocol": {
+      "type": "string",
+      "const": "modbus_tcp"
+    },
+    "description": {
+      "type": "string",
+      "description": "设备描述"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "是否启用",
+      "default": true
+    },
+    "online": {
+      "type": "boolean",
+      "description": "在线状态",
+      "default": false
+    },
+    "groupName": {
+      "type": "string",
+      "description": "设备分组名称"
+    },
+    "createTime": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "创建时间"
+    },
+    "updateTime": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "更新时间"
+    },
+    "lastHeartbeat": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "最后心跳时间"
+    },
+    "connection": {
+      "$ref": "#/definitions/ModbusTcpConnection"
+    },
+    "variables": {
+      "type": "array",
+      "description": "设备变量列表",
+      "items": {
+        "$ref": "#/definitions/ModbusVariable"
+      }
+    }
+  },
+  "definitions": {
+    "ModbusTcpConnection": {
+      "type": "object",
+      "description": "Modbus TCP 连接参数",
+      "required": ["ip", "port"],
+      "properties": {
+        "ip": {
+          "type": "string",
+          "description": "IP地址",
+          "default": "127.0.0.1",
+          "format": "ipv4"
+        },
+        "port": {
+          "type": "integer",
+          "description": "端口号",
+          "default": 502,
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "超时时间（毫秒）",
+          "default": 5000,
+          "minimum": 100
+        },
+        "unitId": {
+          "type": "integer",
+          "description": "从站ID",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 255
+        },
+        "byteOrder": {
+          "type": "string",
+          "description": "字节顺序",
+          "enum": ["BIG_ENDIAN", "LITTLE_ENDIAN", "MIDDLE_ENDIAN"],
+          "default": "BIG_ENDIAN"
+        },
+        "retryCount": {
+          "type": "integer",
+          "description": "重试次数"
+        },
+        "retry": {
+          "type": "integer",
+          "description": "重试次数（兼容字段）",
+          "default": 3
+        },
+        "pollingInterval": {
+          "type": "integer",
+          "description": "轮询间隔（毫秒）"
+        }
+      }
+    },
+    "ModbusVariable": {
+      "type": "object",
+      "description": "Modbus 变量定义",
+      "required": ["name", "address"],
+      "properties": {
+        "id": {
+          "type": ["integer", "null"],
+          "description": "变量ID"
+        },
+        "name": {
+          "type": "string",
+          "description": "变量名称"
+        },
+        "address": {
+          "type": "string",
+          "description": "Modbus 地址",
+          "examples": ["40001", "00001", "10001"]
+        },
+        "type": {
+          "type": ["string", "null"],
+          "description": "变量类型（兼容字段）"
+        },
+        "dataType": {
+          "type": "string",
+          "description": "数据类型",
+          "enum": ["INT16", "UINT16", "INT32", "UINT32", "FLOAT", "DOUBLE", "STRING", "coil", "bit"],
+          "default": "INT16"
+        },
+        "registerCount": {
+          "type": "integer",
+          "description": "寄存器个数",
+          "default": 1,
+          "minimum": 1
+        },
+        "scale": {
+          "type": "number",
+          "description": "缩放因子",
+          "default": 1.0
+        },
+        "offset": {
+          "type": "integer",
+          "description": "偏移量",
+          "default": 0
+        },
+        "description": {
+          "type": "string",
+          "description": "变量描述"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "plc_main",
+      "name": "主 PLC",
+      "protocol": "modbus_tcp",
+      "enabled": true,
+      "online": false,
+      "connection": {
+        "ip": "192.168.1.100",
+        "port": 502,
+        "timeoutMs": 1000,
+        "unitId": 1,
+        "byteOrder": "BIG_ENDIAN",
+        "retryCount": 3,
+        "retry": 3
+      },
+      "variables": [
+        {
+          "name": "temperature",
+          "address": "40001",
+          "dataType": "UINT16",
+          "registerCount": 1,
+          "scale": 1.0,
+          "offset": 0,
+          "description": "温度值"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "流程定义",
+  "description": "单个流程的完整定义，包含所有节点配置",
+  "type": "object",
+  "required": ["id","name", "nodes"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "流程id,也是存储流程json文件的文件名"
+    },
+    "name": {
+      "type": "string",
+      "description": "流程名称"
+    },
+    "description": {
+      "type": "string",
+      "description": "流程描述"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "是否启用",
+      "default": true
+    },
+    "createTime": {
+      "type": "integer",
+      "description": "创建时间戳（毫秒）"
+    },
+    "updateTime": {
+      "type": "integer",
+      "description": "更新时间戳（毫秒）"
+    },
+    "nodes": {
+      "type": "array",
+      "description": "流程节点列表",
+      "items": {
+        "$ref": "nodes/FlowNode.json"
+      }
+    }
+  }
+}

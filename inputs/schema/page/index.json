@@ -1,0 +1,17 @@
+{
+  "id": "page_generated_all_components",
+  "name": "页面组件总览",
+  "width": "1920",
+  "height": "2550",
+  "scalable": "true",
+  "scale": "1",
+  "background": "#FFFFFF",
+  "showGrid": "true",
+  "snapToGrid": "true",
+  "gridSize": "20",
+  "components": "./components.json",
+  "description": "页面公共配置（按项目组件库自动生成）",
+  "description2": "字段描述:id(页面ID),name(页面名称),width(宽度,320~3840),height(高度,320~2160),scalable(可缩放,true/false),scale(缩放比例,0.1~5,步进0.1),background(背景颜色),showGrid(显示网格),snapToGrid(网格吸附),gridSize(网格大小,5~100),components(组件配置数组)",
+  "componentCount": 76,
+  "generatedAt": "2026-05-09T03:16:55.832Z"
+}
